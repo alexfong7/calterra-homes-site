@@ -20,9 +20,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <h1>Tag Manager check</h1>
-<p>Temporary page on the preview site only. It compares this page (Google's official snippet) with the current home page (current snippet) in the same browser.</p>
+<p>Temporary page on the preview site only. It compares this page (Google's official snippet) with an article page in the same browser.</p>
 <div id="out">Checking… (about 5 seconds)</div>
-<iframe id="home" src="/blog" style="width:1px;height:1px;border:0;position:absolute;left:-9999px" title="home"></iframe>
+<iframe id="home" src="/posts/adu-cost-sacramento" style="width:1px;height:1px;border:0;position:absolute;left:-9999px" title="home"></iframe>
 <script>
 (function(){
   var gtmLoaded = 'pending', gtmError = '';
@@ -65,7 +65,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   setTimeout(function(){
     var home = document.getElementById('home').contentWindow, homeHtml;
-    try { homeHtml = describe(home, 'Live-style page (old snippet, kept here for comparison)'); } catch(e){ homeHtml = '<p>Could not read home page: '+e+'</p>'; }
+    try { homeHtml = describe(home, 'An article page (Batch 1 version)'); } catch(e){ homeHtml = '<p>Could not read home page: '+e+'</p>'; }
     headers().then(function(h){
       document.getElementById('out').innerHTML =
         describe(window, 'This page (Google official snippet)') + homeHtml + h +

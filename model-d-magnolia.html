@@ -11,7 +11,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Model D Magnolia Three-Bedroom ADU | Calterra Homes</title>
-    <meta name="description" content="Model D Magnolia: a 1,184 SF three-bedroom, two-bath detached ADU with a covered porch and patio. Floor plan, renderings and an estimated construction cost of $296,000 to $355,000, foundation and up." />
+    <meta name="description" content="Model D Magnolia: 1,184 SF three-bed, two-bath detached ADU. Floor plan, renderings and a $296,000 to $355,000 estimate, foundation and up." />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="theme.css" />
     <link rel="canonical" href="https://calterrahomes.com/model-d-magnolia" />
@@ -20,9 +20,58 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Calterra Homes" />
     <meta property="og:title" content="Model D Magnolia Three-Bedroom ADU | Calterra Homes" />
-    <meta property="og:description" content="Model D Magnolia: a 1,184 SF three-bedroom, two-bath detached ADU with a covered porch and patio. Floor plan, renderings and an estimated construction cost of $296,000 to $355,000, foundation and up." />
+    <meta property="og:description" content="Model D Magnolia: 1,184 SF three-bed, two-bath detached ADU. Floor plan, renderings and a $296,000 to $355,000 estimate, foundation and up." />
     <meta property="og:url" content="https://calterrahomes.com/model-d-magnolia" />
     <meta property="og:image" content="https://calterrahomes.com/images/model-d-magnolia-front.jpg" />
+      <!-- Structured data: page type, breadcrumbs, and links to the business and site. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://calterrahomes.com/model-d-magnolia#webpage",
+      "url": "https://calterrahomes.com/model-d-magnolia",
+      "name": "Model D Magnolia plan and estimated cost",
+      "description": "Model D Magnolia: 1,184 SF three-bed, two-bath detached ADU. Floor plan, renderings and a $296,000 to $355,000 estimate, foundation and up.",
+      "isPartOf": {
+        "@id": "https://calterrahomes.com/#website"
+      },
+      "publisher": {
+        "@id": "https://calterrahomes.com/#organization"
+      },
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://calterrahomes.com/images/model-d-magnolia-front.jpg"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://calterrahomes.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Plans & Pricing",
+            "item": "https://calterrahomes.com/plans-pricing"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Model D Magnolia",
+            "item": "https://calterrahomes.com/model-d-magnolia"
+          }
+        ]
+      }
+    }
+  ]
+}
+    </script>
   </head>
 
   <body>
@@ -66,12 +115,12 @@
             <div class="gallery" id="gallery">
               <!-- PLAN: renderings (one <figure> per view) -->
               <figure class="g-item" data-view="front">
-                <img src="images/model-d-magnolia-front.jpg" width="1448" height="1086"
+                <img fetchpriority="high" src="images/model-d-magnolia-front-1600.webp" srcset="images/model-d-magnolia-front-800.webp 800w, images/model-d-magnolia-front-1600.webp 1448w" sizes="(max-width: 980px) 100vw, 640px" width="1448" height="1086"
                      alt="Rendering of the Model D Magnolia front: cream lap-siding ADU with shingle-style gables, a covered porch on a wood post and a walkway to the front door" />
                 <figcaption>Front. Rendering; final appearance varies.</figcaption>
               </figure>
               <figure class="g-item" data-view="rear">
-                <img src="images/model-d-magnolia-rear.jpg" width="1448" height="1086" loading="lazy"
+                <img src="images/model-d-magnolia-rear-1600.webp" srcset="images/model-d-magnolia-rear-800.webp 800w, images/model-d-magnolia-rear-1600.webp 1448w" sizes="(max-width: 980px) 100vw, 640px" width="1448" height="1086" loading="lazy"
                      alt="Rendering of the Model D Magnolia rear: cream lap siding under a shingle-style gable, two windows and a half-lite door" />
                 <figcaption>Rear. Rendering; final appearance varies.</figcaption>
               </figure>
@@ -101,6 +150,15 @@
               <p>First, we confirm the plan can be used on your lot and review utilities, access, and site work. Then you get a full project budget before anything is designed or built.</p>
               <a class="btn btn-lg" href="/contact">Request a consultation</a>
               <a class="text-link ready-call" href="tel:+19162957006">Call (916) 295-7006</a>
+            </div>
+            <div class="pl-related">
+              <h2>Before you choose a plan</h2>
+              <ul>
+                <li><a href="/lot-check">Check what your lot may need</a></li>
+                <li><a href="posts/adu-cost-sacramento.html">What an ADU costs in the Sacramento area</a></li>
+                <li><a href="posts/adu-permit-process-sacramento.html">The ADU permit process, step by step</a></li>
+                <li><a href="posts/adu-utilities-water-sewer-power.html">Water, sewer and power upgrades for ADUs</a></li>
+              </ul>
             </div>
           </aside>
 
@@ -347,6 +405,10 @@
         .inc-list, .exc-list, .spec-list{ grid-template-columns: 1fr; }
         .price-box, .ready-box{ padding: 20px; }
       }
+          .pl-related{ margin-top: 18px; border: 1px solid var(--stone-line); border-radius: 16px; padding: 18px 22px; background: var(--stone); }
+      .pl-related h2{ font-size: 17px; margin: 0 0 8px; }
+      .pl-related ul{ margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+      .pl-related a{ color: var(--brand); font-weight: 600; text-underline-offset: 3px; }
     </style>
   </body>
 </html>

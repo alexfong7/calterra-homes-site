@@ -11,7 +11,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Modern 3-Bed Custom Home Plan | Calterra Homes</title>
-    <meta name="description" content="Modern 3-Bed: a 1,512 SF three-bedroom, two-bath single-story home with a shed roof. Floor plan, renderings and an estimated construction cost of $378,000 to $453,000, foundation and up." />
+    <meta name="description" content="Modern 3-Bed: 1,512 SF three-bed, two-bath single-story home. Floor plan, renderings and a $378,000 to $453,000 estimate, foundation and up." />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="theme.css" />
     <link rel="canonical" href="https://calterrahomes.com/modern-3-bed" />
@@ -20,9 +20,58 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Calterra Homes" />
     <meta property="og:title" content="Modern 3-Bed Custom Home Plan | Calterra Homes" />
-    <meta property="og:description" content="Modern 3-Bed: a 1,512 SF three-bedroom, two-bath single-story home with a shed roof. Floor plan, renderings and an estimated construction cost of $378,000 to $453,000, foundation and up." />
+    <meta property="og:description" content="Modern 3-Bed: 1,512 SF three-bed, two-bath single-story home. Floor plan, renderings and a $378,000 to $453,000 estimate, foundation and up." />
     <meta property="og:url" content="https://calterrahomes.com/modern-3-bed" />
     <meta property="og:image" content="https://calterrahomes.com/images/modern-3-bed-front.jpg" />
+      <!-- Structured data: page type, breadcrumbs, and links to the business and site. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://calterrahomes.com/modern-3-bed#webpage",
+      "url": "https://calterrahomes.com/modern-3-bed",
+      "name": "Modern 3-Bed plan and estimated cost",
+      "description": "Modern 3-Bed: 1,512 SF three-bed, two-bath single-story home. Floor plan, renderings and a $378,000 to $453,000 estimate, foundation and up.",
+      "isPartOf": {
+        "@id": "https://calterrahomes.com/#website"
+      },
+      "publisher": {
+        "@id": "https://calterrahomes.com/#organization"
+      },
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://calterrahomes.com/images/modern-3-bed-front.jpg"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://calterrahomes.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Plans & Pricing",
+            "item": "https://calterrahomes.com/plans-pricing"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Modern 3-Bed",
+            "item": "https://calterrahomes.com/modern-3-bed"
+          }
+        ]
+      }
+    }
+  ]
+}
+    </script>
   </head>
 
   <body>
@@ -66,12 +115,12 @@
             <div class="gallery" id="gallery">
               <!-- PLAN: renderings (one <figure> per view) -->
               <figure class="g-item" data-view="front">
-                <img src="images/modern-3-bed-front.jpg" width="1600" height="900"
+                <img fetchpriority="high" src="images/modern-3-bed-front-1600.webp" srcset="images/modern-3-bed-front-800.webp 800w, images/modern-3-bed-front-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 640px" width="1600" height="900"
                      alt="Rendering of the Modern 3-Bed front: single-story home with dark vertical siding, a shed roof, clerestory windows and a wood front door" />
                 <figcaption>Front. Rendering; final appearance varies.</figcaption>
               </figure>
               <figure class="g-item" data-view="rear">
-                <img src="images/modern-3-bed-rear.jpg" width="1600" height="763" loading="lazy"
+                <img src="images/modern-3-bed-rear-1600.webp" srcset="images/modern-3-bed-rear-800.webp 800w, images/modern-3-bed-rear-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 640px" width="1600" height="763" loading="lazy"
                      alt="Rendering of the Modern 3-Bed rear: dark vertical siding, black-framed windows and a sliding door to the back yard" />
                 <figcaption>Rear. Rendering; final appearance varies.</figcaption>
               </figure>
@@ -101,6 +150,13 @@
               <p>First, we confirm the plan can be used on your lot and review utilities, access, and site work. Then you get a full project budget before anything is designed or built.</p>
               <a class="btn btn-lg" href="/contact">Request a consultation</a>
               <a class="text-link ready-call" href="tel:+19162957006">Call (916) 295-7006</a>
+            </div>
+            <div class="pl-related">
+              <h2>Before you choose a plan</h2>
+              <ul>
+                <li><a href="/lot-check">Check what your lot may need</a></li>
+                <li><a href="/plans-pricing#custom-homes">Compare all custom home plans</a></li>
+              </ul>
             </div>
           </aside>
 
@@ -347,6 +403,10 @@
         .inc-list, .exc-list, .spec-list{ grid-template-columns: 1fr; }
         .price-box, .ready-box{ padding: 20px; }
       }
+          .pl-related{ margin-top: 18px; border: 1px solid var(--stone-line); border-radius: 16px; padding: 18px 22px; background: var(--stone); }
+      .pl-related h2{ font-size: 17px; margin: 0 0 8px; }
+      .pl-related ul{ margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+      .pl-related a{ color: var(--brand); font-weight: 600; text-underline-offset: 3px; }
     </style>
   </body>
 </html>

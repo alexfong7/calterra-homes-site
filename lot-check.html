@@ -23,6 +23,45 @@
     <meta property="og:description" content="Answer a few quick questions about your property and see what to check before building an ADU or new home in the Greater Sacramento area." />
     <meta property="og:url" content="https://calterrahomes.com/lot-check" />
     <meta property="og:image" content="https://calterrahomes.com/images/og-image.png" />
+      <!-- Structured data: page type, breadcrumbs, and links to the business and site. -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://calterrahomes.com/lot-check#webpage",
+      "url": "https://calterrahomes.com/lot-check",
+      "name": "ADU and new home lot check",
+      "description": "Answer a few quick questions about your property and see what to check before building an ADU or new home in the Greater Sacramento area.",
+      "isPartOf": {
+        "@id": "https://calterrahomes.com/#website"
+      },
+      "publisher": {
+        "@id": "https://calterrahomes.com/#organization"
+      },
+      "inLanguage": "en-US",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://calterrahomes.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Lot check",
+            "item": "https://calterrahomes.com/lot-check"
+          }
+        ]
+      }
+    }
+  ]
+}
+    </script>
   </head>
 
   <body>
@@ -160,6 +199,15 @@
               <p>A feasibility review checks your actual lot: zoning and setbacks, utilities, fire requirements, and site work, so you have a realistic budget before you pay for design.</p>
               <a class="btn btn-gold btn-lg" id="lc-cta" href="/contact">Request a feasibility review</a>
               <p class="lc-fine">This checklist is general information, not a site evaluation or a determination of what can be built. Rules vary by city, county, and utility district.</p>
+            </div>
+            <div class="lc-read">
+              <h3>Related reading</h3>
+              <ul>
+                <li><a href="posts/adu-permit-process-sacramento.html">The ADU permit process in Greater Sacramento, step by step</a></li>
+                <li><a href="posts/adu-utilities-water-sewer-power.html">Water, sewer and power: utility upgrades for ADUs</a></li>
+                <li><a href="posts/adu-cost-sacramento.html">How much an ADU costs in the Sacramento area</a></li>
+                <li><a href="/plans-pricing">Plans with estimated construction costs</a></li>
+              </ul>
             </div>
           </div>
 
@@ -456,6 +504,10 @@
       .lc-list strong{ display: block; font-size: 16px; margin: 8px 0 4px; color: #1f2937; }
       .lc-list p{ margin: 0; color: #374151; line-height: 1.55; font-size: 15px; }
       .lc-left{ display: grid; gap: 20px; min-width: 0; }
+      .lc-read{ border: 1px solid var(--stone-line); border-radius: 16px; padding: 18px 22px; background: #fff; }
+      .lc-read h3{ font-size: 17px; margin: 0 0 8px; }
+      .lc-read ul{ margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+      .lc-read a{ color: var(--brand); font-weight: 600; text-underline-offset: 3px; }
       .lc-next{ margin-top: 0; background: var(--brand); color: #fff; border-radius: 16px; padding: 22px 24px; border-bottom: 5px solid var(--accent); }
       .lc-next h3{ color: #fff; margin: 0 0 8px; font-size: 21px; }
       .lc-next p{ color: #d9e6de; line-height: 1.55; margin: 0 0 16px; }

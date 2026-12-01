@@ -1,0 +1,14 @@
+# Netlify runs this on every deploy. It builds the blog listing, RSS feed, sitemap,
+# title cards and social feeds into dist/ (see build/build.mjs). Nothing is committed back.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Social feeds are for the Zaps only; keep them out of search results.
+[[headers]]
+  for = "/social/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

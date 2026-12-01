@@ -1,0 +1,12 @@
+{
+  "name": "calterra-homes-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "puppeteer": "^24.10.0"
+  }
+}

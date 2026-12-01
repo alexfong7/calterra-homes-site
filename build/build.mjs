@@ -60,6 +60,43 @@ fs.rmSync(DIST, { recursive: true, force: true });
 copyTree(ROOT, DIST);
 log("copied site to dist/");
 
+// ---------- 1b. Tag Manager snippet guard ----------
+// Pages must use Google's official GTM snippet (pushes gtm.start / gtm.js). Older pages and article
+// drafts used a direct <script src=gtm.js> plus gtag('js'); upgrade any such page in dist/ so a draft
+// built from an old article can't bring the old installation back. Source files are not changed.
+{
+  const GTM_ID = "GTM-PZDXXVMT";
+  const OLD = /[ \t]*<!-- Google tag \(Google Analytics via Tag Manager\) -->\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-[A-Z0-9]+"><\/script>\s*<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];\s*function gtag\(\)\{dataLayer\.push\(arguments\);\}\s*gtag\('js', new Date\(\)\);\s*<\/script>\n?/;
+  const HEAD = `    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','${GTM_ID}');</script>
+    <!-- End Google Tag Manager -->
+`;
+  const NOSCRIPT = `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+`;
+  let upgraded = 0;
+  const walk = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) { walk(p); continue; }
+      if (!ent.name.endsWith(".html")) continue;
+      let html = fs.readFileSync(p, "utf8");
+      if (!OLD.test(html)) continue;
+      html = html.replace(OLD, HEAD);
+      if (!html.includes("googletagmanager.com/ns.html")) html = html.replace(/<body[^>]*>\n?/, (m) => (m.endsWith("\n") ? m : m + "\n") + NOSCRIPT);
+      fs.writeFileSync(p, html);
+      upgraded++;
+    }
+  };
+  walk(DIST);
+  if (upgraded) log(`upgraded the Tag Manager snippet on ${upgraded} page(s) in dist/`);
+}
+
 // ---------- 2. collect articles ----------
 const today = process.env.BUILD_TODAY || todayPacific(); // BUILD_TODAY is for local testing only
 const posts = [];

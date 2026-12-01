@@ -164,7 +164,7 @@ for (const p of posts) {
   if (!fs.existsSync(artPath)) fail(`card art not found: ${p.card.art}`);
   cardJobs.push({
     p, out: path.join(DIST, png),
-    kicker: (p.card.kicker || p.tag).toUpperCase(),
+    kicker: (p.card.kicker || p.tag).toUpperCase().replace(/\bJ?ADUS\b/g, (m) => m.slice(0, -1) + "s"), // keep "ADUs"/"JADUs"
     title: p.card.title || p.title,
     lead: p.card.lead || p.description,
     art: fs.readFileSync(artPath, "utf8"),

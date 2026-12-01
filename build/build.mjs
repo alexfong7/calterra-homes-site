@@ -1,0 +1,297 @@
+// Calterra Homes site build (runs on Netlify for every deploy).
+// Copies the site into dist/, then generates from the articles in posts/:
+//   blog.html listing, feed.xml, sitemap.xml, title cards (images/<slug>-ig.png),
+//   and the two social feeds read by the Zaps (social/facebook.xml, social/instagram.xml).
+// Nothing generated here is committed back to GitHub, so one commit = one deploy.
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = path.join(ROOT, "dist");
+const SITE = "https://calterrahomes.com";
+// Images in feeds point at this deploy, so deploy previews can be tested before going live.
+const ASSET_BASE = process.env.CONTEXT && process.env.CONTEXT !== "production" && process.env.DEPLOY_PRIME_URL ? process.env.DEPLOY_PRIME_URL : SITE;
+const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, "build", "config.json"), "utf8"));
+
+// Files and folders that are build inputs, never published.
+const EXCLUDE = new Set([
+  "dist", "build", "content", "node_modules", ".git", ".github", ".cache",
+  "package.json", "package-lock.json", "netlify.toml", ".puppeteerrc.cjs", "README.md",
+  ".gitignore", ".nvmrc",
+]);
+
+const log = (...a) => console.log("[calterra-build]", ...a);
+const fail = (msg) => { console.error("[calterra-build] ERROR:", msg); process.exit(1); };
+
+// ---------- helpers ----------
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const unesc = (s) => String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const cdata = (s) => "<![CDATA[" + String(s).replace(/]]>/g, "]]]]><![CDATA[>") + "]]>";
+const pick = (html, re) => { const m = html.match(re); return m ? unesc(m[1].trim()) : ""; };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const shortDate = (d) => { const [y, m, day] = d.split("-").map(Number); return `${MONTHS[m - 1]} ${day}, ${y}`; };
+const rfc822 = (d) => { // 8:00 AM Pacific on the publish date
+  const [y, m, day] = d.split("-").map(Number);
+  const dow = DAYS[new Date(Date.UTC(y, m - 1, day)).getUTCDay()];
+  const off = isPacificDST(y, m, day) ? "-0700" : "-0800";
+  return `${dow}, ${String(day).padStart(2, "0")} ${MONTHS[m - 1]} ${y} 08:00:00 ${off}`;
+};
+function isPacificDST(y, m, d) { // 2nd Sunday of March to 1st Sunday of November
+  const nthSunday = (mon, n) => { const first = new Date(Date.UTC(y, mon - 1, 1)).getUTCDay(); return 1 + ((7 - first) % 7) + 7 * (n - 1); };
+  const t = m * 100 + d;
+  return t >= 300 + nthSunday(3, 2) && t < 1100 + nthSunday(11, 1);
+}
+const todayPacific = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+
+function copyTree(src, dst) {
+  fs.mkdirSync(dst, { recursive: true });
+  for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
+    if (EXCLUDE.has(ent.name) && src === ROOT) continue;
+    const s = path.join(src, ent.name), d = path.join(dst, ent.name);
+    if (ent.isDirectory()) copyTree(s, d); else fs.copyFileSync(s, d);
+  }
+}
+
+// ---------- 1. copy site ----------
+fs.rmSync(DIST, { recursive: true, force: true });
+copyTree(ROOT, DIST);
+log("copied site to dist/");
+
+// ---------- 2. collect articles ----------
+const today = todayPacific();
+const posts = [];
+for (const file of fs.readdirSync(path.join(ROOT, "posts")).filter((f) => f.endsWith(".html")).sort()) {
+  const slug = file.replace(/\.html$/, "");
+  const html = fs.readFileSync(path.join(ROOT, "posts", file), "utf8");
+  const sidecarPath = path.join(ROOT, "content", "posts", slug + ".json");
+  const meta = fs.existsSync(sidecarPath) ? JSON.parse(fs.readFileSync(sidecarPath, "utf8")) : {};
+
+  const ogTitle = pick(html, /<meta\s+property="og:title"\s+content="([^"]*)"/).replace(/\s*\|\s*Calterra Homes$/, "");
+  const h1 = pick(html, /<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, "");
+  const title = meta.title || ogTitle || h1 || slug;
+  const description = meta.description || (pick(html, /<meta\s+name="description"\s+content="([^"]*)"/) || pick(html, /<meta\s+property="og:description"\s+content="([^"]*)"/));
+  const date = meta.date || pick(html, /"datePublished":\s*"(\d{4}-\d{2}-\d{2})"/);
+  if (!date) fail(`posts/${file} has no publish date (add "datePublished" or content/posts/${slug}.json "date").`);
+  if (!description) fail(`posts/${file} has no meta description.`);
+  const words = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+
+  const status = meta.status || "publish";
+  const future = date > today;
+  if (status === "hold" || status === "draft" || future) {
+    // Not published: remove the article from dist entirely.
+    fs.rmSync(path.join(DIST, "posts", file), { force: true });
+    log(`skipped ${slug} (${future ? "dated " + date : status})`);
+    continue;
+  }
+  posts.push({
+    slug, file, html, date, title, description,
+    url: `${SITE}/posts/${slug}`,
+    listTitle: meta.listTitle || title,
+    excerpt: meta.excerpt || description,
+    tag: meta.tag || "Article",
+    topics: meta.topics || "",
+    readMinutes: meta.readMinutes || Math.max(2, Math.round(words / 230)),
+    metaLine: meta.metaLine || null,
+    card: meta.card || {},
+    social: meta.social || {},
+    hasSidecar: fs.existsSync(sidecarPath),
+  });
+}
+posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
+if (!posts.length) fail("no published articles found in posts/");
+const slugs = new Set();
+for (const p of posts) { if (slugs.has(p.slug)) fail("duplicate slug " + p.slug); slugs.add(p.slug); }
+log(`${posts.length} published articles; newest: ${posts[0].slug} (${posts[0].date})`);
+
+// ---------- 3. blog.html listing ----------
+{
+  // The listing page comes from build/blog-template.html, so an uploaded blog.html never overrides it.
+  const file = path.join(DIST, "blog.html");
+  let html = fs.readFileSync(path.join(ROOT, "build", "blog-template.html"), "utf8");
+  const START = "<!-- BUILD:POSTS -->", END = "<!-- /BUILD:POSTS -->";
+  const i = html.indexOf(START), j = html.indexOf(END);
+  if (i < 0 || j < 0) fail("build/blog-template.html is missing the BUILD:POSTS markers");
+  const metaLine = (p) => p.metaLine || `${shortDate(p.date)} · ${p.readMinutes} min read`;
+  const [first, ...rest] = posts;
+  const featured = `
+          <a class="featured-post" href="posts/${first.slug}.html" data-topics="${esc(first.topics)}">
+            <span class="featured-panel">
+              <span class="featured-label">Latest article</span>
+              <span class="featured-topic">${esc(first.tag)}</span>
+              <span class="featured-date">${esc(metaLine(first))}</span>
+            </span>
+            <span class="featured-body">
+              <span class="post-title-lg">${esc(first.listTitle)}</span>
+              <span class="post-excerpt">
+                ${esc(first.excerpt)}
+              </span>
+              <span class="read-link">Read the article →</span>
+            </span>
+          </a>
+`;
+  const cards = rest.map((p) => `            <a class="post-card" href="posts/${p.slug}.html" data-topics="${esc(p.topics)}">
+              <span class="tag">${esc(p.tag)}</span>
+              <span class="post-title">${esc(p.listTitle)}</span>
+              <span class="post-excerpt">
+                ${esc(p.excerpt)}
+              </span>
+              <span class="post-meta">${esc(metaLine(p))}</span>
+              <span class="read-link">Read →</span>
+            </a>`).join("\n");
+  const block = `${START}${featured}
+          <div class="post-grid">
+${cards}
+          </div>
+          ${END}`;
+  html = html.slice(0, i) + block + html.slice(j + END.length);
+  fs.writeFileSync(file, html);
+  log("wrote blog.html");
+}
+
+// ---------- 4. title cards ----------
+const cardJobs = [];
+for (const p of posts) {
+  const png = `images/${p.slug}-ig.png`;
+  p.image = `${ASSET_BASE}/${png}`;
+  if (fs.existsSync(path.join(ROOT, png)) && !p.card.art) { p.imageFile = path.join(ROOT, png); continue; } // hand-made image in repo
+  const artPath = p.card.art ? path.join(ROOT, p.card.art) : path.join(ROOT, "build", "default-art.svg");
+  if (!fs.existsSync(artPath)) fail(`card art not found: ${p.card.art}`);
+  cardJobs.push({
+    p, out: path.join(DIST, png),
+    kicker: (p.card.kicker || p.tag).toUpperCase(),
+    title: p.card.title || p.title,
+    lead: p.card.lead || p.description,
+    art: fs.readFileSync(artPath, "utf8"),
+  });
+  p.imageFile = path.join(DIST, png);
+}
+if (cardJobs.length) await renderCards(cardJobs);
+
+async function launchBrowser() {
+  try {
+    const puppeteer = (await import("puppeteer")).default;
+    const b = await puppeteer.launch({ args: ["--no-sandbox", "--allow-file-access-from-files"] });
+    return { kind: "puppeteer", b };
+  } catch (e) {
+    // Local fallback (Claude's workspace): Playwright + installed Chrome.
+    const pwPath = process.env.PLAYWRIGHT_PATH;
+    if (!pwPath) throw new Error("puppeteer is not installed: " + e.message);
+    const { chromium } = await import(pathToFileURL(pwPath).href);
+    const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome", args: ["--allow-file-access-from-files"] });
+    return { kind: "playwright", b };
+  }
+}
+
+async function renderCards(jobs) {
+  const { kind, b } = await launchBrowser();
+  log(`rendering ${jobs.length} title card(s) with ${kind}`);
+  const template = path.join(ROOT, "build", "card.html");
+  const page = await b.newPage();
+  if (kind === "puppeteer") await page.setViewport({ width: 1080, height: 1350 }); else await page.setViewportSize({ width: 1080, height: 1350 });
+  for (const j of jobs) {
+    await page.goto(pathToFileURL(template).href, { waitUntil: "load" });
+    const res = await page.evaluate(async ({ kicker, title, lead, art }) => window.fillCard(kicker, title, lead, art), j);
+    if (!res.fits) fail(`title card text does not fit for ${j.p.slug}; shorten card.title or card.lead`);
+    fs.mkdirSync(path.dirname(j.out), { recursive: true });
+    await page.screenshot({ path: j.out, type: "png" });
+    log(`card ${path.basename(j.out)} (title ${res.size}px)`);
+  }
+  await b.close();
+}
+
+// ---------- 5. feed.xml (public RSS) ----------
+const enclosure = (p) => `<enclosure url="${p.image}" length="${fs.statSync(p.imageFile).size}" type="image/png" />`;
+{
+  const items = posts.slice(0, 30).map((p) => `    <item>
+      <title>${esc(p.title)}</title>
+      <link>${p.url}</link>
+      <guid isPermaLink="true">${p.url}</guid>
+      <pubDate>${rfc822(p.date)}</pubDate>
+      <description>${esc(p.description)}</description>
+      ${enclosure(p)}
+    </item>`).join("\n");
+  fs.writeFileSync(path.join(DIST, "feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Calterra Homes Blog</title>
+    <link>${SITE}/blog</link>
+    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Practical articles on ADUs, custom homes, and remodeling in the Greater Sacramento area.</description>
+    <language>en-us</language>
+    <lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`);
+  log("wrote feed.xml");
+}
+
+// ---------- 6. social feeds (read by the Zaps) ----------
+// Only articles dated on/after socialStart are included, so nothing already posted by hand is re-posted.
+{
+  const HASHTAGS = CONFIG.instagramHashtags;
+  const fb = (p) => p.social.facebook || `${p.title}\n\n${p.description}\n\nRead the full article: ${p.url}`;
+  const ig = (p) => p.social.instagram || `${p.title}\n\n${p.description}\n\nFull article at calterrahomes.com, link in bio.\n\n${HASHTAGS}`;
+  const eligible = posts.filter((p) => p.date >= CONFIG.socialStart && p.social.skip !== true).slice(0, 20);
+  for (const [name, caption] of [["facebook", fb], ["instagram", ig]]) {
+    const items = eligible.map((p) => `    <item>
+      <title>${esc(p.title)}</title>
+      <link>${p.url}</link>
+      <guid isPermaLink="false">${p.slug}#${name}</guid>
+      <pubDate>${rfc822(p.date)}</pubDate>
+      <description>${cdata(caption(p))}</description>
+      <comments>${p.image}</comments>
+      ${enclosure(p)}
+    </item>`).join("\n");
+    fs.mkdirSync(path.join(DIST, "social"), { recursive: true });
+    fs.writeFileSync(path.join(DIST, "social", name + ".xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Calterra Homes ${name} queue</title>
+    <link>${SITE}/blog</link>
+    <description>Automation feed for ${name} posts. Not for readers.</description>
+${items}
+  </channel>
+</rss>
+`);
+    log(`wrote social/${name}.xml (${eligible.length} item(s))`);
+  }
+}
+
+// ---------- 7. sitemap.xml ----------
+{
+  const src = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  const pages = [...src.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?\s*<\/url>/g)]
+    .map((m) => ({ loc: m[1], lastmod: m[2] }))
+    .filter((u) => !u.loc.includes("/posts/"));
+  const blog = pages.find((u) => u.loc === `${SITE}/blog`);
+  if (blog) blog.lastmod = posts[0].date;
+  const prior = Object.fromEntries([...src.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+  const all = [...pages, ...posts.map((p) => ({ loc: p.url, lastmod: prior[p.url] && prior[p.url] > p.date ? prior[p.url] : p.date }))];
+  fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${all.map((u) => `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}\n  </url>`).join("\n")}
+</urlset>
+`);
+  log(`wrote sitemap.xml (${all.length} URLs)`);
+}
+
+// ---------- 8. share image on each article ----------
+for (const p of posts) {
+  if (!cardJobs.find((j) => j.p === p) && !fs.existsSync(path.join(ROOT, `images/${p.slug}-ig.png`))) continue;
+  const f = path.join(DIST, "posts", p.file);
+  const html = fs.readFileSync(f, "utf8").replace(/(<meta\s+property="og:image"\s+content=")[^"]*(")/, `$1${p.image}$2`);
+  fs.writeFileSync(f, html);
+}
+
+// ---------- 9. build report (used by the publishing task) ----------
+fs.writeFileSync(path.join(DIST, "build-info.json"), JSON.stringify({
+  built: new Date().toISOString(),
+  commit: process.env.COMMIT_REF || null,
+  context: process.env.CONTEXT || "local",
+  articles: posts.map((p) => ({ slug: p.slug, date: p.date, image: p.image })),
+}, null, 2));
+log("done");

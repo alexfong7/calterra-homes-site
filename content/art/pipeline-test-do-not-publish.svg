@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720"><defs>
+ <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.5"/></pattern>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5a39"/><stop offset="1" stop-color="#0B4A2F"/></linearGradient>
+</defs>
+<rect width="1080" height="720" fill="url(#sky)"/><rect width="1080" height="720" fill="url(#g)"/>
+<circle cx="900" cy="170" r="62" fill="#D4BE6A" opacity=".9"/>
+<rect y="440" width="1080" height="280" fill="#083a25"/>
+<rect y="436" width="1080" height="8" fill="#B38F2A"/>
+<!-- main house -->
+<g transform="translate(110,0)">
+ <rect x="0" y="270" width="330" height="170" fill="#f6f2ea"/>
+ <path d="M-22 280 L165 150 L352 280 Z" fill="#B38F2A"/>
+ <path d="M10 280 L165 172 L320 280 Z" fill="#f6f2ea" opacity=".15"/>
+ <rect x="138" y="345" width="56" height="95" fill="#0B4A2F"/>
+ <rect x="38" y="310" width="66" height="54" fill="#0B4A2F" opacity=".85"/><rect x="230" y="310" width="66" height="54" fill="#0B4A2F" opacity=".85"/>
+ <rect x="345" y="330" width="34" height="48" rx="4" fill="#D4BE6A"/><rect x="351" y="338" width="22" height="14" fill="#0B4A2F"/>
+</g>
+<!-- ADU -->
+<g transform="translate(700,0)">
+ <rect x="0" y="320" width="230" height="120" fill="#ffffff"/>
+ <path d="M-16 330 L115 238 L246 330 Z" fill="#D4BE6A"/>
+ <rect x="94" y="372" width="44" height="68" fill="#0B4A2F"/>
+ <rect x="22" y="352" width="50" height="40" fill="#0B4A2F" opacity=".85"/><rect x="160" y="352" width="50" height="40" fill="#0B4A2F" opacity=".85"/>
+</g>
+<!-- trees -->
+<g fill="#1d7a4e"><circle cx="560" cy="380" r="46"/><circle cx="600" cy="400" r="36"/></g><rect x="572" y="400" width="12" height="40" fill="#5b4a2a"/>
+<!-- underground lines -->
+<g fill="none" stroke-linecap="round" stroke-width="16">
+ <path d="M490 470 H 560 Q 590 470 590 500 V 520 Q 590 540 620 540 H 760 V 440" stroke="#8fd0f0"/>
+ <path d="M300 440 V 600 H 860 V 440" stroke="#c9a77c"/>
+ <path d="M200 440 V 650 H 900 V 440" stroke="#D4BE6A" stroke-dasharray="2 26"/>
+</g>
+<g font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#fff">
+ <g transform="translate(330,520)"><circle r="30" fill="#8fd0f0"/><path d="M0 -16 C 10 -2 14 4 14 9 A 14 14 0 0 1 -14 9 C -14 4 -10 -2 0 -16Z" fill="#0B4A2F"/><rect x="36" y="-22" width="118" height="44" rx="22" fill="#083a25"/><text x="50" y="9">Water</text></g>
+ <g transform="translate(470,600)"><circle r="30" fill="#c9a77c"/><rect x="-16" y="-7" width="32" height="14" rx="3" fill="#0B4A2F"/><rect x="-20" y="-11" width="7" height="22" rx="2" fill="#0B4A2F"/><rect x="13" y="-11" width="7" height="22" rx="2" fill="#0B4A2F"/><rect x="36" y="-22" width="120" height="44" rx="22" fill="#083a25"/><text x="50" y="9">Sewer</text></g>
+ <g transform="translate(640,650)"><circle r="30" fill="#D4BE6A"/><path d="M4 -18 L-10 3 H 0 L -4 18 L 10 -3 H 0 Z" fill="#0B4A2F"/><rect x="36" y="-22" width="120" height="44" rx="22" fill="#083a25"/><text x="50" y="9">Power</text></g>
+</g>
+</svg>

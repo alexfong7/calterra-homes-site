@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager (official snippet) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PZDXXVMT');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag check (temporary, preview only)</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:24px;max-width:900px}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}table{border-collapse:collapse;margin:8px 0 20px}h2{font-size:17px;margin-top:22px}.ok{color:#0a6b2d;font-weight:600}.bad{color:#b00020;font-weight:600}</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZDXXVMT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<h1>Tag Manager check</h1>
+<p>Temporary page on the preview site only. It compares this page (Google's official snippet) with the current home page (current snippet) in the same browser.</p>
+<div id="out">Checking… (about 5 seconds)</div>
+<iframe id="home" src="/" style="width:1px;height:1px;border:0;position:absolute;left:-9999px" title="home"></iframe>
+<script>
+(function(){
+  var gtmLoaded = 'pending', gtmError = '';
+  function scriptStatus(win){
+    var s = [].slice.call(win.document.scripts).filter(function(x){return /googletagmanager\.com\/gtm\.js/.test(x.src);});
+    return s.length ? s.map(function(x){return x.src;}).join('<br>') : 'no gtm.js script element';
+  }
+  function resourceStatus(win){
+    try{
+      var r = win.performance.getEntriesByType('resource').filter(function(e){return /googletagmanager\.com\/gtm\.js/.test(e.name);});
+      if(!r.length) return '<span class="bad">gtm.js never requested or blocked</span>';
+      return r.map(function(e){return (e.transferSize===0 && e.decodedBodySize===0 ? '<span class="bad">request blocked or empty</span>' : '<span class="ok">downloaded '+Math.round((e.decodedBodySize||e.transferSize)/1024)+' KB</span>') + ' in ' + Math.round(e.duration)+' ms';}).join('<br>');
+    }catch(e){return 'n/a';}
+  }
+  function describe(win, label){
+    var gtm = win.google_tag_manager, keys = gtm ? Object.keys(gtm).filter(function(k){return /^(GTM-|G-|GT-)/.test(k);}) : [];
+    var dl = win.dataLayer || [];
+    var events = dl.map(function(e){
+      if (e && e.event) return e.event;
+      if (e && typeof e.length === 'number' && e[0]) return 'gtag:' + e[0];
+      return '(other)';
+    });
+    var hasGtmJsEvent = events.indexOf('gtm.js') > -1;
+    var hasStart = dl.some(function(e){return e && e['gtm.start'];});
+    return '<h2>'+label+'</h2><table>'+
+      '<tr><th>gtm.js script tag</th><td>'+scriptStatus(win)+'</td></tr>'+
+      '<tr><th>gtm.js download</th><td>'+resourceStatus(win)+'</td></tr>'+
+      '<tr><th>Tag IDs running on the page</th><td>'+(keys.length?'<span class="ok">'+keys.join(', ')+'</span>':'<span class="bad">none (Tag Manager did not start)</span>')+'</td></tr>'+
+      '<tr><th>GTM-PZDXXVMT registered</th><td>'+(keys.indexOf('GTM-PZDXXVMT')>-1?'<span class="ok">yes</span>':'<span class="bad">no</span>')+'</td></tr>'+
+      '<tr><th>Official "gtm.start" push</th><td>'+(hasStart?'<span class="ok">yes</span>':'<span class="bad">no</span>')+'</td></tr>'+
+      '<tr><th>dataLayer events</th><td>'+events.join(', ')+'</td></tr>'+
+      '<tr><th>"gtm.js" event present</th><td>'+(hasGtmJsEvent?'yes':'no')+'</td></tr>'+
+      '</table>';
+  }
+  function headers(){
+    return fetch('/', {cache:'no-store'}).then(function(r){
+      var names = ['content-security-policy','content-security-policy-report-only','cross-origin-opener-policy','cross-origin-embedder-policy','referrer-policy','x-frame-options','permissions-policy'];
+      return '<h2>Security headers on this site</h2><table>' + names.map(function(n){return '<tr><th>'+n+'</th><td>'+(r.headers.get(n)||'<span class="ok">not set</span>')+'</td></tr>';}).join('') + '</table>';
+    }).catch(function(e){return '<p>Header check failed: '+e+'</p>';});
+  }
+  setTimeout(function(){
+    var home = document.getElementById('home').contentWindow, homeHtml;
+    try { homeHtml = describe(home, 'Current home page (current snippet)'); } catch(e){ homeHtml = '<p>Could not read home page: '+e+'</p>'; }
+    headers().then(function(h){
+      document.getElementById('out').innerHTML =
+        describe(window, 'This page (Google official snippet)') + homeHtml + h +
+        '<p>Browser: '+navigator.userAgent+'</p><p>Checked: '+new Date().toString()+'</p>';
+    });
+  }, 5000);
+})();
+</script>
+</body>
+</html>

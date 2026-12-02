@@ -60,7 +60,7 @@ fs.rmSync(DIST, { recursive: true, force: true });
 copyTree(ROOT, DIST);
 log("copied site to dist/");
 
-// ---------- 1b. Tag Manager snippet guard ----------
+// ---------- 1b. Tag Manager snippet + footer guard ----------
 // Pages must use Google's official GTM snippet (pushes gtm.start / gtm.js). Older pages and article
 // drafts used a direct <script src=gtm.js> plus gtag('js'); upgrade any such page in dist/ so a draft
 // built from an old article can't bring the old installation back. Source files are not changed.
@@ -79,6 +79,7 @@ log("copied site to dist/");
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 `;
+  const OLD_SERVICES = /([ \t]*)<li><a href="\/plans-pricing#custom-homes">Custom Homes<\/a><\/li>\s*<li><a href="\/plans-pricing#adus">ADUs<\/a><\/li>\s*<li><a href="(?:\.\.\/)?projects\.html">Remodels &amp; Repairs<\/a><\/li>/;
   let upgraded = 0;
   const walk = (dir) => {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -86,15 +87,22 @@ log("copied site to dist/");
       if (ent.isDirectory()) { walk(p); continue; }
       if (!ent.name.endsWith(".html")) continue;
       let html = fs.readFileSync(p, "utf8");
-      if (!OLD.test(html)) continue;
-      html = html.replace(OLD, HEAD);
-      if (!html.includes("googletagmanager.com/ns.html")) html = html.replace(/<body[^>]*>\n?/, (m) => (m.endsWith("\n") ? m : m + "\n") + NOSCRIPT);
+      const before = html;
+      if (OLD.test(html)) {
+        html = html.replace(OLD, HEAD);
+        if (!html.includes("googletagmanager.com/ns.html")) html = html.replace(/<body[^>]*>\n?/, (m) => (m.endsWith("\n") ? m : m + "\n") + NOSCRIPT);
+      }
+      // Footer "Services" column: older pages and drafts link plan anchors and "Remodels & Repairs".
+      html = html.replace(OLD_SERVICES, (m, i) =>
+        `${i}<li><a href="/custom-home-construction">Custom Homes</a></li>\n${i}<li><a href="/adu-construction">ADUs</a></li>\n` +
+        `${i}<li><a href="/remodeling">Remodeling</a></li>\n${i}<li><a href="/adu-rules">Local ADU rules</a></li>`);
+      if (html === before) continue;
       fs.writeFileSync(p, html);
       upgraded++;
     }
   };
   walk(DIST);
-  if (upgraded) log(`upgraded the Tag Manager snippet on ${upgraded} page(s) in dist/`);
+  if (upgraded) log(`upgraded the Tag Manager snippet / footer links on ${upgraded} page(s) in dist/`);
 }
 
 // ---------- 2. collect articles ----------

@@ -336,6 +336,75 @@ for (const p of posts) {
   fs.writeFileSync(f, html);
 }
 
+// ---------- 8b. article structured data (JSON-LD) ----------
+// Every published article gets the same complete Article + BreadcrumbList schema, generated here so no
+// article has to hand-write it. Any hand-written Article/BlogPosting/NewsArticle block in the page is
+// replaced in dist/ (other JSON-LD, e.g. FAQPage, is kept). Source files are not changed.
+// Optional fields in content/posts/<slug>.json: "updated": "YYYY-MM-DD" (dateModified),
+// "author": "Alex Fong" | "Calterra Homes" (only if the page has no visible "By ..." line),
+// "schemaType": "NewsArticle" | "BlogPosting" (default "Article").
+{
+  const ORG = { "@id": `${SITE}/#organization` };
+  const ALEX = { "@type": "Person", "@id": `${SITE}/about#alex-fong`, name: "Alex Fong", url: `${SITE}/about` };
+  const ARTICLE_TYPES = new Set(["Article", "BlogPosting", "NewsArticle"]);
+  const isArticleBlock = (json) => {
+    try {
+      const d = JSON.parse(json);
+      const items = Array.isArray(d) ? d : d["@graph"] ? d["@graph"] : [d];
+      return items.some((x) => [].concat(x["@type"] || []).some((t) => ARTICLE_TYPES.has(t)));
+    } catch { return false; }
+  };
+  for (const p of posts) {
+    const sidecarPath = path.join(ROOT, "content", "posts", p.slug + ".json");
+    const meta = fs.existsSync(sidecarPath) ? JSON.parse(fs.readFileSync(sidecarPath, "utf8")) : {};
+    const f = path.join(DIST, "posts", p.file);
+    let html = fs.readFileSync(f, "utf8");
+
+    // Author = the visible byline; without one, the sidecar's "author"; otherwise the company.
+    const byline = (html.match(/\bBy\s+(Alex Fong|Calterra Homes)\b/) || [])[1] || meta.author || "Calterra Homes";
+    const author = byline === "Alex Fong" ? ALEX : ORG;
+    const headline = pick(html, /<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() || p.title;
+    const image = p.imageFile ? `${SITE}/images/${path.basename(p.imageFile)}` : (pick(html, /<meta\s+property="og:image"\s+content="([^"]*)"/) || `${SITE}/images/og-image.png`);
+    const modified = meta.updated && meta.updated > p.date ? meta.updated : p.date;
+
+    const graph = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": meta.schemaType && ARTICLE_TYPES.has(meta.schemaType) ? meta.schemaType : "Article",
+          "@id": `${p.url}#article`,
+          headline,
+          description: p.description,
+          image,
+          datePublished: p.date,
+          dateModified: modified,
+          author,
+          publisher: ORG,
+          mainEntityOfPage: p.url,
+          isPartOf: { "@id": `${SITE}/#website` },
+          inLanguage: "en-US",
+        },
+        // Same company node as the home page, so the publisher resolves on the article page itself.
+        { "@type": "GeneralContractor", "@id": `${SITE}/#organization`, name: "Calterra Homes", url: `${SITE}/`, logo: `${SITE}/images/calterra-logo.svg` },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${p.url}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+            { "@type": "ListItem", position: 3, name: headline, item: p.url },
+          ],
+        },
+      ],
+    };
+    const json = JSON.stringify(graph, null, 2).replace(/</g, "\\u003c").replace(/\n/g, "\n    ");
+    html = html.replace(/[ \t]*<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (m, body) => (isArticleBlock(body) ? "" : m));
+    html = html.replace(/([ \t]*)<\/head>/, (m, i) => `    <script type="application/ld+json">\n    ${json}\n    </script>\n${i}</head>`);
+    fs.writeFileSync(f, html);
+  }
+  log(`wrote Article structured data for ${posts.length} article(s)`);
+}
+
 // ---------- 9. build report (used by the publishing task) ----------
 fs.writeFileSync(path.join(DIST, "build-info.json"), JSON.stringify({
   built: new Date().toISOString(),

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720"><defs>
+ <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.5"/></pattern>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5a39"/><stop offset="1" stop-color="#0B4A2F"/></linearGradient>
+</defs>
+<rect width="1080" height="720" fill="url(#sky)"/><rect width="1080" height="720" fill="url(#g)"/>
+<rect y="560" width="1080" height="160" fill="#083a25"/><rect y="556" width="1080" height="8" fill="#B38F2A"/>
+<!-- ADU cutaway -->
+<g transform="translate(140,0)">
+ <path d="M-30 250 L250 110 L530 250 Z" fill="#D4BE6A"/>
+ <rect x="0" y="250" width="500" height="310" fill="#ffffff"/>
+ <rect x="20" y="270" width="460" height="290" fill="#eef3ef"/>
+ <rect x="0" y="250" width="500" height="20" fill="#0B4A2F"/>
+ <!-- sprinkler heads -->
+ <g fill="#0B4A2F"><rect x="118" y="270" width="12" height="26"/><path d="M106 296 h36 l-6 10 h-24z"/>
+ <rect x="368" y="270" width="12" height="26"/><path d="M356 296 h36 l-6 10 h-24z"/></g>
+ <g fill="#3aa0d8">
+  <path d="M124 320 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M94 340 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M154 340 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M70 372 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M178 372 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M124 372 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/>
+  <path d="M374 320 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M344 340 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M404 340 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M320 372 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M428 372 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/><path d="M374 372 c-8 14 -8 22 0 26 c8 -4 8 -12 0 -26z"/>
+ </g>
+ <rect x="215" y="440" width="70" height="120" fill="#0B4A2F"/>
+</g>
+<!-- hydrant -->
+<g transform="translate(880,0)">
+ <rect x="-34" y="440" width="68" height="120" rx="10" fill="#c8402e"/>
+ <path d="M-40 440 a40 34 0 0 1 80 0 z" fill="#c8402e"/>
+ <rect x="-12" y="388" width="24" height="22" rx="4" fill="#c8402e"/>
+ <rect x="-54" y="470" width="20" height="30" rx="4" fill="#a83322"/><rect x="34" y="470" width="20" height="30" rx="4" fill="#a83322"/>
+ <rect x="-46" y="548" width="92" height="14" rx="4" fill="#a83322"/>
+</g>
+<!-- distance -->
+<g stroke="#D4BE6A" stroke-width="5" stroke-dasharray="14 12" fill="none"><path d="M660 610 H 846"/></g>
+<text x="753" y="660" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="30" fill="#D4BE6A">distance?</text>
+</svg>

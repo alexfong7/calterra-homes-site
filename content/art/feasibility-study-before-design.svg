@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720"><defs>
+ <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.5"/></pattern>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5a39"/><stop offset="1" stop-color="#0B4A2F"/></linearGradient>
+</defs>
+<rect width="1080" height="720" fill="url(#sky)"/><rect width="1080" height="720" fill="url(#g)"/>
+<!-- site plan sheet -->
+<g transform="translate(130,150) rotate(-3) scale(.94)">
+ <rect width="560" height="500" rx="16" fill="#f6f2ea"/>
+ <rect x="50" y="50" width="460" height="400" fill="none" stroke="#B38F2A" stroke-width="6" stroke-dasharray="18 12"/>
+ <rect x="85" y="85" width="390" height="330" fill="none" stroke="#0B4A2F" stroke-opacity=".3" stroke-width="3" stroke-dasharray="6 8"/>
+ <rect x="110" y="250" width="230" height="140" fill="#0B4A2F"/>
+ <text x="225" y="330" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#fff">HOUSE</text>
+ <rect x="320" y="105" width="130" height="100" fill="none" stroke="#0B4A2F" stroke-width="6" stroke-dasharray="14 8"/>
+ <text x="385" y="164" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="24" fill="#0B4A2F">ADU</text>
+ <path d="M340 320 H 385 V 205" fill="none" stroke="#3aa0d8" stroke-width="6"/>
+ <path d="M300 250 V 230 H 360 V 205" fill="none" stroke="#c9a77c" stroke-width="6"/>
+ <path d="M30 470 H 530" stroke="#0B4A2F" stroke-width="3"/><text x="280" y="492" text-anchor="middle" font-family="DejaVu Sans" font-size="18" fill="#0B4A2F">STREET</text>
+</g>
+<!-- magnifier -->
+<g transform="translate(520,500) scale(.85)">
+ <circle r="92" fill="#ffffff" fill-opacity=".18" stroke="#D4BE6A" stroke-width="18"/>
+ <rect x="64" y="64" width="34" height="120" rx="14" transform="rotate(-45 64 64)" fill="#D4BE6A"/>
+</g>
+<!-- clipboard checklist -->
+<g transform="translate(730,170) rotate(4)">
+ <rect width="250" height="380" rx="18" fill="#ffffff"/>
+ <rect x="80" y="-18" width="90" height="40" rx="10" fill="#B38F2A"/>
+ <g font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#0B4A2F">
+  <g transform="translate(30,70)"><rect width="30" height="30" rx="6" fill="#0B4A2F"/><path d="M7 15 l7 7 l11 -14" stroke="#D4BE6A" stroke-width="5" fill="none" stroke-linecap="round"/><text x="44" y="23">Zoning</text></g>
+  <g transform="translate(30,130)"><rect width="30" height="30" rx="6" fill="#0B4A2F"/><path d="M7 15 l7 7 l11 -14" stroke="#D4BE6A" stroke-width="5" fill="none" stroke-linecap="round"/><text x="44" y="23">Utilities</text></g>
+  <g transform="translate(30,190)"><rect width="30" height="30" rx="6" fill="#0B4A2F"/><path d="M7 15 l7 7 l11 -14" stroke="#D4BE6A" stroke-width="5" fill="none" stroke-linecap="round"/><text x="44" y="23">Fire</text></g>
+  <g transform="translate(30,250)"><rect width="30" height="30" rx="6" fill="#0B4A2F"/><path d="M7 15 l7 7 l11 -14" stroke="#D4BE6A" stroke-width="5" fill="none" stroke-linecap="round"/><text x="44" y="23">Site</text></g>
+  <g transform="translate(30,310)"><rect width="30" height="30" rx="6" fill="none" stroke="#0B4A2F" stroke-width="4"/><text x="44" y="23">Permits</text></g>
+ </g>
+</g>
+</svg>

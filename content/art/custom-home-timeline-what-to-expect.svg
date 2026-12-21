@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720"><defs>
+ <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.5"/></pattern>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5a39"/><stop offset="1" stop-color="#0B4A2F"/></linearGradient>
+</defs>
+<rect width="1080" height="720" fill="url(#sky)"/><rect width="1080" height="720" fill="url(#g)"/>
+<rect x="110" y="170" width="150" height="64" rx="32" fill="#B38F2A"/>
+<text x="142" y="213" font-family="DejaVu Sans" font-weight="700" font-size="30" fill="#ffffff">Plan</text>
+<rect x="230" y="275" width="210" height="64" rx="32" fill="#ffffff"/>
+<text x="262" y="318" font-family="DejaVu Sans" font-weight="700" font-size="30" fill="#0B4A2F">Design</text>
+<rect x="410" y="380" width="170" height="64" rx="32" fill="#f6f2ea"/>
+<text x="442" y="423" font-family="DejaVu Sans" font-weight="700" font-size="30" fill="#0B4A2F">Permit</text>
+<rect x="540" y="485" width="310" height="64" rx="32" fill="#B38F2A"/>
+<text x="572" y="528" font-family="DejaVu Sans" font-weight="700" font-size="30" fill="#ffffff">Build</text>
+<line x1="110" y1="140" x2="110" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="217" y1="140" x2="217" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="324" y1="140" x2="324" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="431" y1="140" x2="431" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="538" y1="140" x2="538" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="645" y1="140" x2="645" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="752" y1="140" x2="752" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="859" y1="140" x2="859" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<line x1="966" y1="140" x2="966" y2="600" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<g transform="translate(900,560)"><polygon points="-14,0 70,-70 154,0" fill="#B38F2A"/><rect x="0" y="0" width="140" height="100" fill="#f6f2ea"/><rect x="48" y="40" width="44" height="60" rx="4" fill="#0B4A2F"/></g>
+</svg>

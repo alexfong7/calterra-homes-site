@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720"><defs>
+ <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.5"/></pattern>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5a39"/><stop offset="1" stop-color="#0B4A2F"/></linearGradient>
+</defs>
+<rect width="1080" height="720" fill="url(#sky)"/><rect width="1080" height="720" fill="url(#g)"/>
+<rect x="0" y="610" width="1080" height="110" fill="#083a25" opacity=".55"/>
+<line x1="0" y1="610" x2="1080" y2="610" stroke="#B38F2A" stroke-width="4"/>
+<rect x="150" y="350" width="110" height="260" rx="10" fill="#f6f2ea"/>
+<rect x="290" y="440" width="110" height="170" rx="10" fill="#ffffff"/>
+<rect x="430" y="280" width="110" height="330" rx="10" fill="#B38F2A"/>
+<rect x="570" y="390" width="110" height="220" rx="10" fill="#f6f2ea"/>
+<rect x="710" y="490" width="110" height="120" rx="10" fill="#ffffff"/>
+<g transform="translate(860,610)"><polygon points="-20,-210 85,-300 190,-210" fill="#B38F2A"/><rect x="0" y="-210" width="170" height="210" fill="#f6f2ea"/><rect x="62" y="-90" width="46" height="90" rx="4" fill="#0B4A2F"/><rect x="22" y="-180" width="50" height="44" rx="4" fill="#0B4A2F" opacity=".85"/><rect x="98" y="-180" width="50" height="44" rx="4" fill="#0B4A2F" opacity=".85"/></g>
+<g transform="translate(625,190)"><circle r="56" fill="#B38F2A"/><text y="22" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="66" fill="#ffffff">$</text></g>
+<g><rect x="395" y="636" width="180" height="48" rx="24" fill="#ffffff"/><text x="485" y="669" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#0B4A2F">Utilities</text></g>
+<g><rect x="145" y="636" width="120" height="48" rx="24" fill="#ffffff"/><text x="205" y="669" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#0B4A2F">Site</text></g>
+</svg>

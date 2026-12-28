@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720"><defs>
+ <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.5"/></pattern>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5a39"/><stop offset="1" stop-color="#0B4A2F"/></linearGradient>
+</defs>
+<rect width="1080" height="720" fill="url(#sky)"/><rect width="1080" height="720" fill="url(#g)"/>
+<polygon points="160,200 820,150 900,560 220,610" fill="#083a25" opacity=".55" stroke="#B38F2A" stroke-width="6" stroke-dasharray="18 12"/>
+<circle cx="160" cy="200" r="16" fill="#B38F2A"/><circle cx="160" cy="200" r="6" fill="#ffffff"/>
+<circle cx="820" cy="150" r="16" fill="#B38F2A"/><circle cx="820" cy="150" r="6" fill="#ffffff"/>
+<circle cx="900" cy="560" r="16" fill="#B38F2A"/><circle cx="900" cy="560" r="6" fill="#ffffff"/>
+<circle cx="220" cy="610" r="16" fill="#B38F2A"/><circle cx="220" cy="610" r="6" fill="#ffffff"/>
+<path d="M260 470 C 380 420, 520 520, 700 430" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+<circle cx="330" cy="300" r="46" fill="#0e5a39" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+<circle cx="420" cy="260" r="34" fill="#0e5a39" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+<circle cx="760" cy="300" r="40" fill="#0e5a39" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+<g transform="translate(560,330)"><polygon points="-12,0 70,-60 152,0" fill="#B38F2A"/><rect x="0" y="0" width="140" height="96" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="12 9"/></g>
+<g transform="translate(960,120)"><circle r="54" fill="#f6f2ea"/><circle r="30" fill="none" stroke="#0B4A2F" stroke-width="8"/><line x1="22" y1="22" x2="50" y2="50" stroke="#0B4A2F" stroke-width="10" stroke-linecap="round"/></g>
+<g><rect x="320" y="636" width="300" height="48" rx="24" fill="#ffffff"/><text x="470" y="669" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#0B4A2F">Before you close</text></g>
+</svg>
